@@ -1,8 +1,8 @@
-<?php 
-if(!isset($_SESSION)){
-    session_start();
-}
-unset($_SESSion['user']);
-session_destroy();
-header('Location:index.php')
+<?php
+require_once './core/Config.php';
+require_once './core/Session.php';
+require_once './controllers/AuthController.php';
+
+$authController = new AuthController();
+$authController->logout();
 ?>
